@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+
+# Env / secrets
+.env
+.env.local
+.env*.local
+
+# Streamlit
+.streamlit/secrets.toml
+
+# OS / editor
+.DS_Store
+*.log
+.idea/
+.vscode/
+
+# Generated exports
+*.xlsx
+!docs/**/*.xlsx
+leadforge_leads.csv
