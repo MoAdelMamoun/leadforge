@@ -1,6 +1,6 @@
 # LeadForge — Scraping & Lead Generation
 
-> A real, end-to-end **lead-generation pipeline**: a working scraper (**requests + BeautifulSoup**) extracts records from web pages, then they're **normalized → de-duplicated → enriched → scored**, filtered, worked through a **status workflow**, and **exported to CSV / Excel**. The demo runs **100% offline with zero config** — the scraper parses **bundled, obviously-fictional HTML fixtures** instead of live sites.
+> A real, end-to-end **lead-generation pipeline**: a working scraper (**requests + BeautifulSoup**) extracts records from web pages, then they're **normalized → de-duplicated → enriched → scored**, filtered, worked through a **status workflow**, and **exported to CSV / Excel**. It runs **100% offline with zero config** — the scraper parses **bundled, fictional HTML fixtures** instead of live sites.
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab)](https://www.python.org)
 [![Streamlit](https://img.shields.io/badge/Streamlit-app-ff4b4b)](https://streamlit.io)
@@ -15,7 +15,7 @@ LeadForge proves the **Scraping & Lead Generation** service area: the kind of to
 
 ![Dashboard](docs/screenshots/dashboard.png)
 
-| Run scrape (demo) | Lead detail + scoring |
+| Run scrape | Lead detail + scoring |
 | --- | --- |
 | ![Scrape](docs/screenshots/scrape.png) | ![Detail](docs/screenshots/detail.png) |
 
@@ -35,13 +35,13 @@ A genuine scraping + lead pipeline, not a mockup:
 
 ## Ethical scraping
 
-The demo **does not scrape live websites.** It runs the real scraper against local HTML files in [`fixtures/`](fixtures/) so the technique is demonstrated with **zero config and no network access**.
+It **does not scrape live websites.** It runs the real scraper against local HTML files in [`fixtures/`](fixtures/) so the technique is demonstrated with **zero config and no network access**.
 
 The codebase includes a working `fetch_url()` helper (`requests` + a polite, identifying User-Agent) showing *how* you'd retrieve a live page — but live fetching is **disabled by default** (it refuses to run unless `LEADFORGE_ALLOW_LIVE_SCRAPING=true`). Before pointing any scraper at a real site you must **respect its `robots.txt` and Terms of Service**, rate-limit politely, and only collect data you're permitted to.
 
 ## Tech stack
 
-**Python** · **Streamlit** (UI) · **requests** + **BeautifulSoup4** / **lxml** (scraper) · **pandas** (pipeline + CSV) · **openpyxl** (Excel export). No database and no API keys required for the demo.
+**Python** · **Streamlit** (UI) · **requests** + **BeautifulSoup4** / **lxml** (scraper) · **pandas** (pipeline + CSV) · **openpyxl** (Excel export). No database and no API keys required.
 
 ```
 leadforge/
@@ -58,7 +58,7 @@ leadforge/
 └── docs/screenshots/
 ```
 
-## Quick start (zero-config demo)
+## Quick start (zero-config)
 
 ```bash
 git clone git@github.com:MoAdelMamoun/leadforge.git
@@ -70,7 +70,7 @@ pip install -r requirements.txt
 streamlit run app.py          # opens http://localhost:8501
 ```
 
-That's it — no keys, no network. The app boots straight into **demo mode** on the bundled sample data. Click **Run scrape (demo)** to re-run the scraper over the fixtures and watch the pipeline recompute.
+That's it — no keys, no network. The app boots straight onto the bundled sample data. Click **Run scrape** to re-run the scraper over the fixtures and watch the pipeline recompute.
 
 Sanity-check the pipeline without the UI:
 
@@ -80,19 +80,19 @@ python tools/smoke.py
 
 ## Configuration (full / live version — optional)
 
-The demo needs nothing. For a real deployment, copy `.env.example` to `.env`:
+It needs nothing to run. For a real deployment, copy `.env.example` to `.env`:
 
 | Variable | Purpose |
 | --- | --- |
 | `LEADFORGE_ALLOW_LIVE_SCRAPING` | Master switch for live fetching (default `false`). |
 | `LEADFORGE_REQUEST_DELAY` | Polite delay (seconds) between live requests. |
-| `LEADFORGE_ENRICHMENT_API_KEY` | Optional enrichment provider key (demo enriches locally, no API). |
+| `LEADFORGE_ENRICHMENT_API_KEY` | Optional enrichment provider key (enriches locally by default, no API). |
 
 To extend it for real sources: add a parser for the target page's structure in `leadforge/scraper.py`, fetch with the included `fetch_url()` helper **after** confirming `robots.txt`/ToS allow it, and feed the results through the existing `run_pipeline()`.
 
-## Deploy the demo
+## Deploy
 
-Because the demo is self-contained and makes no external calls, it's safe to host publicly:
+Because the app is self-contained and makes no external calls, it's safe to host publicly:
 
 - **Streamlit Community Cloud** — push to GitHub, then "New app" → point at `app.py`. Free, zero maintenance.
 - **Any container/VM** — `pip install -r requirements.txt && streamlit run app.py --server.port $PORT`.

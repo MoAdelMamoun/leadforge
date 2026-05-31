@@ -63,11 +63,11 @@ def main(url: str) -> None:
         page.screenshot(path=str(OUT / "detail.png"))
         print("saved detail.png")
 
-        # 3) "Run scrape (demo)" expander, opened — back to the top first.
+        # 3) "Run scrape" expander, opened — back to the top first.
         page.evaluate(SCROLL_JS, 0)
         time.sleep(1)
         try:
-            page.get_by_text("Run scrape (demo)").first.click()
+            page.get_by_text("Run scrape").first.click()
             time.sleep(2)
             page.screenshot(path=str(OUT / "scrape.png"))
             print("saved scrape.png")

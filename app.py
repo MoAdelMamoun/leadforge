@@ -1,7 +1,7 @@
 """LeadForge — Streamlit UI.
 
-DEMO MODE: runs on bundled, obviously-fictional sample data with zero config and
-no live scraping. Launch with:  streamlit run app.py
+Runs on bundled, fictional sample data with zero config and no live scraping.
+Launch with:  streamlit run app.py
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ from leadforge.pipeline import (
 from leadforge.scraper import list_fixtures, scrape_fixtures
 
 st.set_page_config(
-    page_title="LeadForge — Lead Generation Demo",
+    page_title="LeadForge — Lead Generation",
     page_icon="🛠️",
     layout="wide",
 )
@@ -78,11 +78,10 @@ def _lead_key(lead) -> str:
 # ---------------------------------------------------------------------------
 
 def banner() -> None:
-    st.info(
-        "🧪 **Demo mode** — runs on bundled **sample data**; **no live scraping**. "
-        "Every company, name, email and phone number below is **fictional** "
-        "(Acme, Globex, Initech… · `example.com` emails · `555-01xx` phone numbers).",
-        icon="🧪",
+    st.caption(
+        "Runs on bundled fictional sample data — no live scraping. Every company, "
+        "name, email and phone number below is fictional "
+        "(Acme, Globex, Initech… · `example.com` emails · `555-01xx` phone numbers)."
     )
 
 
@@ -207,7 +206,7 @@ def main() -> None:
 
     st.title("🛠️ LeadForge")
     st.caption(
-        f"Scraping & Lead Generation — portfolio demo · v{__version__} · "
+        f"Scraping & Lead Generation — showcase project · v{__version__} · "
         "real scraper + transparent scoring pipeline"
     )
     banner()
@@ -218,7 +217,7 @@ def main() -> None:
     ]
 
     # --- Scrape control -----------------------------------------------------
-    with st.expander("⚙️ Run scrape (demo) — parses bundled local HTML fixtures", expanded=False):
+    with st.expander("⚙️ Run scrape — parses bundled local HTML fixtures", expanded=False):
         st.write(
             "The scraper uses **requests + BeautifulSoup** over these bundled, "
             "fictional fixture files (no network access):"
@@ -283,7 +282,7 @@ def main() -> None:
 
     st.divider()
     st.caption(
-        "LeadForge is a portfolio demo by **Mohamed Adel Mamoun** · "
+        "LeadForge is a showcase project by **Mohamed Adel Mamoun** · "
         "[mohamedadelmamoun.com](https://mohamedadelmamoun.com) · "
         "Live scraping is intentionally disabled; real sources require respecting "
         "robots.txt and site Terms of Service."
